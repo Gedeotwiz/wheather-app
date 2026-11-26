@@ -1,11 +1,7 @@
-
 import './styles.css';
-
 
 const API_KEY = '30d40555c5034247ba9192621262511';
 const BASE_URL = 'https://api.weatherapi.com/v1';
-
-
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -36,8 +32,6 @@ const iconFor = (condition = '', isDay = 1) => {
     return isDay ? ['🌤️', 'Weather'] : ['🌙', 'Weather'];
 };
 
-
-
 async function getWeather(location) {
     const url = new URL(`${BASE_URL}/forecast.json`);
 
@@ -50,7 +44,6 @@ async function getWeather(location) {
     });
 
     const response = await fetch(url);
-
     const result = await response.json();
 
     if (!response.ok) {
@@ -62,8 +55,6 @@ async function getWeather(location) {
 
     return result;
 }
-
-
 
 function processWeather(raw) {
     const current = raw.current;
@@ -116,11 +107,8 @@ function processWeather(raw) {
 
         hours: forecastDays
             .flatMap((day) => day.hour)
-
             .filter((hour) => hour.time >= raw.location.localtime)
-
             .slice(0, 7)
-
             .map((hour) => ({
                 time: hour.time,
 
@@ -139,24 +127,18 @@ function processWeather(raw) {
 let data = null;
 let unit = 'C';
 
+
 let typedLocation = 'Kigali, Rwanda';
-
-
 
 const temp = (celsius, fahrenheit) => {
     const value = unit === 'C' ? celsius : fahrenheit;
-
     return `${Math.round(value)}°`;
 };
-
-
 
 const windDirection = (degrees) =>
     ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][
         Math.round((degrees || 0) / 45) % 8
     ];
-
-
 
 const dayName = (date, index) =>
     index === 0
@@ -165,8 +147,6 @@ const dayName = (date, index) =>
               undefined,
               { weekday: 'short' }
           );
-
-
 
 function render() {
     if (!data) return;
@@ -230,7 +210,6 @@ function render() {
             iconFor(current.icon, current.isDay)[1]
         }`;
 
-    
 
     $('#hourly').innerHTML =
         data.hours.map((hour) => {
@@ -247,22 +226,16 @@ function render() {
 
             return `
                 <article class="hour-card">
-
                     <span class="weather-emoji">${emoji}</span>
-
                     <b>${time}</b>
-
                     <strong>${temp(hour.temp, hour.tempF)}</strong>
-
                     <small>${escapeHtml(description)}</small>
-
                 </article>
             `;
         }).join('') ||
         '<p class="muted">Hourly forecast unavailable.</p>';
 
     
-
     $('#daily').innerHTML = data.days.map((day, index) => {
         const [emoji] = iconFor(day.icon);
 
@@ -306,7 +279,6 @@ function render() {
         `;
     }).join('');
 
-    
 
     document.querySelectorAll('[data-unit]').forEach((button) => {
         button.classList.toggle(
@@ -315,8 +287,6 @@ function render() {
         );
     });
 }
-
-
 
 $('#app').innerHTML = `
     <header class="topbar">
@@ -498,21 +468,17 @@ $('#app').innerHTML = `
 `;
 
 
-
 const locationInput = $('#location-input');
 const searchForm = $('#search-form');
 const searchButton = $('#search-button');
-
-
 
 locationInput.addEventListener('input', (event) => {
     typedLocation = event.target.value;
 });
 
 
-
 async function loadWeather(location) {
-    const searchedLocation = location.trim();
+    const searchedLocation = (location || '').trim();
 
     if (!searchedLocation) {
         $('#notice').textContent =
@@ -531,18 +497,13 @@ async function loadWeather(location) {
     try {
         const raw = await getWeather(searchedLocation);
 
-        
-
         const newData = processWeather(raw);
 
         data = newData;
 
-        
-
+    
         typedLocation = data.location;
         locationInput.value = data.location;
-
-      
 
         render();
 
@@ -565,39 +526,26 @@ async function loadWeather(location) {
     }
 }
 
-
-
 searchForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
-
     const location = locationInput.value.trim();
 
-    loadWeather(location);
+    loadWeather(location || "Kigali");
 });
-
 
 
 document.querySelectorAll('[data-unit]').forEach((button) => {
-
     button.addEventListener('click', () => {
-
         unit = button.dataset.unit;
 
         render();
-
     });
-
 });
-
 
 
 $('#refresh').addEventListener('click', () => {
-
-    loadWeather(data?.location || 'Kigali, Rwanda');
-
+    loadWeather(data?.location || locationInput.value);
 });
 
-
-
-loadWeather('Kampala, Uganda');
+loadWeather(locationInput.value);
