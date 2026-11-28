@@ -2,6 +2,12 @@
 
 A responsive weather dashboard built with JavaScript, CSS, and Webpack. It shows current conditions, an hourly forecast, and a 7-day forecast, with Celsius/Fahrenheit display switching.
 
+## Deploy to GitHub Pages
+
+The intended site URL is <https://gedeotwiz.github.io/wheather-app/>. It becomes available after the first successful publish and once GitHub Pages is enabled for the repository.
+
+To publish an update, install dependencies with `npm install`, then run `npm run deploy`. This builds the app and publishes `dist/` to the `gh-pages` branch. In the repository's GitHub Pages settings, select the `gh-pages` branch and the root folder as the publishing source.
+
 ## Run it
 
 1. Install Node.js, then run `npm install`.

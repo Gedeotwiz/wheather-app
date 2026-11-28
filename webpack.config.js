@@ -8,6 +8,7 @@ module.exports = {
   output: {
     filename: 'bundle.[contenthash].js',
     path: path.resolve(__dirname, 'dist'),
+    publicPath: './',
     clean: true,
   },
   devServer: { static: './dist', port: 8080, open: true, hot: true },
